@@ -15,6 +15,21 @@ export default function PalletUtilisationCard({ data, selectedLevel, onSelectLev
   const selected = LEVELS.find((level) => level.key === selectedLevel)
   const selectedBins = selected ? topAndBottom(data.binLocations[selected.key]) : null
 
+  // Calculate bin status breakdown for the selected level
+  const getBinStatus = (bins) => {
+    const empty = bins.filter(b => b.used === 0).length
+    const full = bins.filter(b => b.used === b.max).length
+    const partial = bins.length - empty - full
+    const total = bins.length
+    return {
+      empty: { count: empty, percent: (empty / total) * 100 },
+      partial: { count: partial, percent: (partial / total) * 100 },
+      full: { count: full, percent: (full / total) * 100 },
+    }
+  }
+
+  const selectedLevelStatus = selected ? getBinStatus(data.binLocations[selected.key]) : null
+
   return (
     <div className="pallet-card">
       <h2 className="section-title">
@@ -89,6 +104,46 @@ export default function PalletUtilisationCard({ data, selectedLevel, onSelectLev
               <div className="bin-stat-value">{data[selected.key].toFixed(1)}%</div>
             </div>
           </div>
+
+          {selectedLevelStatus && (
+            <div className="bin-status-card">
+              <div className="bin-status-label">Bin status</div>
+              <div className="bin-status-bar">
+                <div
+                  className="bin-status-segment bin-status-empty"
+                  style={{ width: `${selectedLevelStatus.empty.percent}%` }}
+                >
+                  {selectedLevelStatus.empty.percent >= 10 && `${Math.round(selectedLevelStatus.empty.percent)}%`}
+                </div>
+                <div
+                  className="bin-status-segment bin-status-partial"
+                  style={{ width: `${selectedLevelStatus.partial.percent}%` }}
+                >
+                  {selectedLevelStatus.partial.percent >= 10 && `${Math.round(selectedLevelStatus.partial.percent)}%`}
+                </div>
+                <div
+                  className="bin-status-segment bin-status-full"
+                  style={{ width: `${selectedLevelStatus.full.percent}%` }}
+                >
+                  {selectedLevelStatus.full.percent >= 10 && `${Math.round(selectedLevelStatus.full.percent)}%`}
+                </div>
+              </div>
+              <div className="bin-status-legend">
+                <div className="bin-status-legend-item">
+                  <div className="bin-status-legend-dot bin-status-empty"></div>
+                  <span>Empty</span>
+                </div>
+                <div className="bin-status-legend-item">
+                  <div className="bin-status-legend-dot bin-status-partial"></div>
+                  <span>Partial</span>
+                </div>
+                <div className="bin-status-legend-item">
+                  <div className="bin-status-legend-dot bin-status-full"></div>
+                  <span>Full</span>
+                </div>
+              </div>
+            </div>
+          )}
 
           <div className="bin-columns">
             <BinColumn variant="most" bins={selectedBins.most} />
