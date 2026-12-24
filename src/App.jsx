@@ -3,6 +3,7 @@ import './App.css'
 import inboundIcon from './assets/inbound.png'
 import transferIcon from './assets/transfer.png'
 import outboundIcon from './assets/outbound.png'
+import logo from './assets/logo.jpg'
 import { generateMockData } from './data/mockData.js'
 import PalletUtilisationCard from './components/PalletUtilisationCard.jsx'
 import TransactionCard from './components/TransactionCard.jsx'
@@ -51,11 +52,9 @@ function App() {
   return (
     <div className="dashboard">
       <header className="dashboard-header">
+        <img src={logo} alt="Logo" className="dashboard-logo" />
+
         <div className="dashboard-title">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" strokeWidth="2" style={{ filter: 'drop-shadow(0 0 10px rgba(34, 211, 238, 0.6))' }}>
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-            <polyline points="9 22 9 12 15 12 15 22"/>
-          </svg>
           <h1>
             WMS <span className="dashboard-title-highlight">DASHBOARD</span>
           </h1>
